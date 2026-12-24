@@ -3,7 +3,7 @@
 ## Credit log
 | Date | Item | Credits | Balance |
 |---|---|---|---|
-| 2026-12-24 | Nothing generated yet | 0 | 553 |
+| 2026-12-24 | Nothing generated yet. Approved: 8 stills, one version each (quoted 0.5 each, 4 total) | 0 | 553 |
 
 ## Budget (recommended plan, quoted 2026-12-24)
 About 1,334 credits: final clips 713, previews 106, retakes 357, stills 132, music 26. A $49 pack of 1,000 credits is needed before final video; packs expire after 90 days.
@@ -26,3 +26,5 @@ All scenes 16:9, audio off, one continuous shot, approved still as start frame.
 6. **Fine dining, 5 s.** Intimate fine-dining room in amber candlelight, one table set with fine porcelain and brass, arched niches, deep green velvet chairs, soft focus beyond, faint candle flicker. Slow push.
 7. **Pool and gardens, 6 s.** Long rectangular palace swimming pool with still turquoise-green water, sandstone deck, shaded daybeds, formal four-part gardens beyond, palace reflected in the water, clear late morning light. Low glide.
 8. **Sunset to night, 8 s.** Sandstone palace frontage reflected in water as sunset fades to deep blue night, warm lamps lighting arches and domes one after another, stars faintly appearing, architecture unchanged. Dusk start frame, night end frame.
+
+Reference views for the stills are in `renders/reference/` (made by `scripts/references.py`).

@@ -61,13 +61,14 @@ function Sun({place,shadows}:{place:Place;shadows:boolean}){ const ref=useRef<TH
   return <directionalLight ref={ref} position={[o[0]-28,o[1]+40,o[2]+30]} intensity={place.interior?0:2.6} color="#ffdcaa" castShadow={shadows&&!place.interior}
     shadow-mapSize={[2048,2048]} shadow-camera-left={-34} shadow-camera-right={34} shadow-camera-top={34} shadow-camera-bottom={-34} shadow-camera-far={120} shadow-bias={-.0004} shadow-normalBias={.04}/>; }
 
+const camHeight=()=>Number(new URLSearchParams(location.search).get('cam')?.split(',')[1]??0);
 function Scene({place,view,go,info,setInfo,markers,overlay}:{overlay:React.RefObject<HTMLDivElement>;place:Place;view:number;go:(id:string)=>void;info:number|null;setInfo:(n:number|null)=>void;markers:boolean}){
   const world=useWorld(); const built=world.build(place.id); const o=originOf(place);
   const phone=typeof matchMedia!=='undefined'&&matchMedia('(pointer:coarse)').matches;
   const exterior=places.filter(p=>!p.interior&&p.id!=='canopy');
   return <>
     <color attach="background" args={[place.id==='amber'?'#1a130e':'#e9d9bd']}/>
-    <fog attach="fog" args={['#e9d9bd',90,320]}/>
+    <fog attach="fog" args={['#e9d9bd',...(o[1]+90<camHeight()?[300,900]:[90,320]) as [number,number]]}/>
     <hemisphereLight args={['#fff4e0',place.interior?'#b39870':'#8a7452',place.interior?(place.id==='amber'?1:1.8):1.3]}/>
     <Sun place={place} shadows={!phone}/>
     {place.interior && [-.25,.25].map(f=><pointLight key={f} position={[o[0]+place.w*f,3.2,o[2]]} intensity={place.id==='amber'?28:26} distance={24} color="#ffc27a"/>)}
