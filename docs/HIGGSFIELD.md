@@ -3,7 +3,7 @@
 ## Credit log
 | Date | Item | Credits | Balance |
 |---|---|---|---|
-| 2026-12-24 | Nothing generated yet. Approved: 8 stills, one version each (quoted 0.5 each, 4 total) | 0 | 553 |
+| 2026-12-24 | 8 photoreal stills, one version each (Nano Banana 3, 1k). Awaiting approval | 4 | 549 |
 
 ## Budget (recommended plan, quoted 2026-12-24)
 About 1,334 credits: final clips 713, previews 106, retakes 357, stills 132, music 26. A $49 pack of 1,000 credits is needed before final video; packs expire after 90 days.
