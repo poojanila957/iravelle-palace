@@ -12,3 +12,4 @@ Node 22.
 
 - `docs/TECHNICAL.md`: how it is built, limits, and how to re-render images
 - `docs/HIGGSFIELD.md`: prompt library, budget and credit log
+- `docs/DEPLOYMENT.md`: hosting, privacy and launch steps

@@ -37,4 +37,4 @@ Chromium only, in a cloud machine without a graphics card: desktop (1366x800) an
 Not yet checked: real Android or iPhone devices, Safari, Firefox, touch gestures, frame rate, accessibility audit, page-weight budgets.
 
 ## Deployment
-Not deployed. The plan is Cloudflare Pages (build `npm run build`, output `dist`), private behind Access until public launch is approved.
+Not deployed. See `DEPLOYMENT.md`.
