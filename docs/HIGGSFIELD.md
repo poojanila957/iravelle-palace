@@ -6,6 +6,11 @@
 | 2026-12-24 | 8 photoreal stills, one version each (Nano Banana 3, 1k). All approved and on the site (`src/assets/photos/`) | 4 | 549 |
 | 2026-12-24 | 9 more photoreal stills, one version each (Nano Banana 3, 1k). On the site; 16 places plus the aerial view are now photoreal | 4.5 | 544.5 |
 | 2026-12-24 | 8 extra room angles (Nano Banana 3, 1k). All stills on the site are now photoreal | 4 | 540.5 |
+| 2026-12-24 | Credit pack added (1,000), less 10 frozen season credits | +990 | 1530.5 |
+| 2026-12-24 | 360 test of Sal Gate, two tries (Nano Banana Pro, 2k 21:9) | 4 | 1526.5 |
+| 2026-12-24 | 15 tour panoramas and dusk/night frames (Nano Banana Pro, 2k) | 34 | |
+| 2026-12-24 | 8 film scenes, 49 s after editing (Cinema Studio Video 3.0, 1080p), no preview round | 689 | |
+| 2026-12-24 | Music, 60 s instrumental (ElevenLabs Music v2.5) | 8.72 | 794.78 |
 
 ## Budget (recommended plan, quoted 2026-12-24)
 About 1,334 credits: final clips 713, previews 106, retakes 357, stills 132, music 26. A $49 pack of 1,000 credits is needed before final video; packs expire after 90 days.

@@ -3,5 +3,4 @@ dist/
 .astro/
 .env
 *.mp4.master
-dist-preview/
 build/

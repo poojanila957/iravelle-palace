@@ -4,7 +4,10 @@ import { brand, rooms, spa, experiences } from '../content/site';
 ---
 <Base title="A heritage palace of still water">
   <Hero id="sal" eyebrow="A fictional heritage palace" title={brand.tagline}>
-    <p class="mt-6 flex flex-wrap gap-3"><a class="btn" href="/palace/">Discover the Palace</a><a class="btn ghost" href="/explore/">Explore in 360°</a></p></Hero>
+    <p class="mt-6 flex flex-wrap gap-3"><a class="btn" href="#film">Watch the film</a><a class="btn ghost" href="/palace/">Discover the Palace</a><a class="btn ghost" href="/explore/">Explore in 360°</a></p></Hero>
+  <section id="film" class="wrap py-20"><p class="eyebrow">The film</p><h2 class="mb-6">From first light to lamplight</h2>
+    <video class="w-full aspect-video bg-ink" controls playsinline preload="none" poster="/film/poster.jpg" aria-label="A 49 second film of the palace, music only">
+      <source src="/film/iravelle-720.mp4" type="video/mp4" media="(max-width: 800px)" /><source src="/film/iravelle-1080.mp4" type="video/mp4" /></video></section>
   <Feature id="neem" eyebrow="The story" title="A palace imagined around water"><p>A still pool mirrors the gate at arrival. Four channels meet in the heart of Neem Court. The Long Water carries the gardens into evening, and lamps come on along its edge.</p><p class="mt-3">Guests do not tour the palace. They follow the water through it.</p></Feature>
   <section class="band"><div class="wrap"><p class="eyebrow">Stay</p><h2 class="mb-8">Four ways to live in the palace</h2><div class="rail">{rooms.map(r=><article><a href={`/accommodation/${r.slug}/`}><Still id={r.place} alt={`View of the ${r.name}`} /><h3 class="mt-3">{r.name}</h3></a><p class="text-sm">{r.line}</p><p class="mt-2 flex gap-4"><a class="link" href={`/accommodation/${r.slug}/`}>View</a><a class="link" href={`/explore/?place=${r.place}`}>See in 360°</a></p></article>)}</div></div></section>
   <Feature id="lotus" flip wide eyebrow="Dine" title="Tables beside the water"><p>Cardamom Hall for the cooking of the regions, the Amber Room by flame, the Lotus Table on the water, and afternoon tea on the roof.</p><p class="mt-4"><a class="link" href="/dining/">Dining</a></p></Feature>
