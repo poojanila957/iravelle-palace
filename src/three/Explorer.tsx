@@ -100,7 +100,7 @@ export default function Explorer(){
   const idx=places.indexOf(place);
   return <div ref={wrap} className={`explorer ${full?'is-full':''}`}>
     {!entered ? <div className="x-entry" style={{backgroundImage:`url(${still(id)})`}}><div>
-        <p className="eyebrow">Explore in 3D</p><h1>{place.name}</h1><p>Walk through sixteen places of a fictional palace. No large download: the estate is drawn on your device.</p>
+        <p className="eyebrow">Explore in 3D</p><h1>{place.name}</h1><p>Walk through sixteen places of a fictional palace.</p>
         <p><button className="btn" onClick={()=>setEntered(true)}>Enter the palace</button> <button className="btn ghost" onClick={()=>{setTour(true);setEntered(true);}}>Still-image tour</button></p></div></div>
     : tour ? <div className="x-entry" style={{backgroundImage:`url(${still(id)})`}}><div><h1>{place.name}</h1><p>{place.info[0].text}</p>
         <p><button className="btn ghost" onClick={()=>go(places[(idx+15)%16].id)}>Previous</button> <button className="btn" onClick={()=>go(places[(idx+1)%16].id)}>Next place</button></p></div></div>
