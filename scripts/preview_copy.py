@@ -31,3 +31,9 @@ left = [str(f) for f in out.rglob('*.html') if re.search(r'(href|src)="/(?!/)', 
 for f in out.rglob('*'):
     if f.suffix in ('.html','.css','.js'): f.write_text(f.read_text().replace('_astro/', 'assets/'))
 print('pages', len(list(out.rglob('*.html'))), 'with absolute paths left', left)
+
+# The preview host may block WebAssembly, so it gets models that need no decoder (build/q, made with `gltf-transform quantize`).
+for f in (out/'world').glob('*.glb'):
+    q = pathlib.Path('build/q')/f.name
+    assert q.exists(), f'missing {q}'
+    shutil.copy(q, f)
