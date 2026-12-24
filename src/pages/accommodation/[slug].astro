@@ -4,7 +4,7 @@ import { rooms } from '../../content/site';
 export function getStaticPaths(){ return rooms.map(r=>({ params:{slug:r.slug}, props:{r} })); }
 const { r } = Astro.props;
 ---
-<Base title={r.name} description={r.line}><Hero short id={r.place} eyebrow={`${r.size} m² · fictional`} title={r.name}><p class="mt-5 flex flex-wrap gap-3"><a class="btn" href={`/explore/?place=${r.place}`}>Explore in 3D</a><a class="btn ghost" href={`/contact/?room=${encodeURIComponent(r.name)}`}>Enquire</a></p></Hero>
+<Base title={r.name} description={r.line}><Hero short id={r.place} eyebrow={`${r.size} m² · fictional`} title={r.name}><p class="mt-5 flex flex-wrap gap-3"><a class="btn" href={`/explore/?place=${r.place}`}>Explore in 360°</a><a class="btn ghost" href={`/contact/?room=${encodeURIComponent(r.name)}`}>Enquire</a></p></Hero>
 <section class="wrap split"><div><p class="eyebrow">The room</p><h2 class="mb-4">{r.line}</h2><p>{r.text}</p></div><div><p class="eyebrow">Amenities (invented)</p><ul>{r.amenities.map(a=><li class="border-b border-sand py-3">{a}</li>)}</ul></div></section>
 <section class="band"><div class="wrap"><p class="eyebrow">Layout · schematic, not to scale</p><ul class="grid grid-cols-2 md:grid-cols-3 gap-1">{r.layout.map(a=><li class="border border-brass p-8 text-center">{a}</li>)}</ul></div></section>
-<section class="wrap py-20"><p class="eyebrow">Gallery</p><div class="grid gap-4 md:grid-cols-3">{[r.place,`${r.place}-2`,`${r.place}-3`].map(p=><Still id={p} alt={`3D render inside the ${r.name}`} class="aspect-[4/3] w-full object-cover"/>)}</div></section></Base>
+<section class="wrap py-20"><p class="eyebrow">Gallery</p><div class="grid gap-4 md:grid-cols-3">{[r.place,`${r.place}-2`,`${r.place}-3`].map(p=><Still id={p} alt={`Inside the ${r.name}`} class="aspect-[4/3] w-full object-cover"/>)}</div></section></Base>

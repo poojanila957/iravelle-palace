@@ -1,11 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-const all = import.meta.glob<{default:ImageMetadata}>('../assets/stills/*.jpg', { eager:true });
-// Photoreal views replace the model render of the same id; re-rendering never touches them
 const photos = import.meta.glob<{default:ImageMetadata}>('../assets/photos/*.jpg', { eager:true });
 const { id, alt, eager=false, class:cls } = Astro.props;
-const photo = photos[`../assets/photos/${id}.jpg`];
-const img = photo ?? all[`../assets/stills/${id}.jpg`];
-const text = alt.replace(/^3D render( of| inside)?:? */, '');
+const img = photos[`../assets/photos/${id}.jpg`];
 ---
-{img && <Image src={img.default} alt={text} widths={[480,800,1200,1600]} sizes="(min-width:800px) 60vw, 100vw" format="webp" loading={eager?'eager':'lazy'} class={cls} />}
+{img && <Image src={img.default} alt={alt} widths={[480,800,1200,1600]} sizes="(min-width:800px) 60vw, 100vw" format="webp" loading={eager?'eager':'lazy'} class={cls} />}

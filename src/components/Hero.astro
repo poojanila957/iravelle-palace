@@ -2,4 +2,4 @@
 import Still from './Still.astro';
 const { id, eyebrow, title, short=false } = Astro.props;
 ---
-<section class:list={['hero',{short}]}><Still id={id} alt={`3D render: ${title}`} eager /><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1>{title}</h1><slot /></div></section>
+<section class:list={['hero',{short}]}><Still id={id} alt={`${title}`} eager /><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1>{title}</h1><slot /></div></section>
