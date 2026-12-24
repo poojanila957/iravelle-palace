@@ -4,6 +4,7 @@
 | Date | Item | Credits | Balance |
 |---|---|---|---|
 | 2026-12-24 | 8 photoreal stills, one version each (Nano Banana 3, 1k). All approved and on the site (`src/assets/photos/`) | 4 | 549 |
+| 2026-12-24 | 9 more photoreal stills, one version each (Nano Banana 3, 1k). On the site; 16 places plus the aerial view are now photoreal | 4.5 | 544.5 |
 
 ## Budget (recommended plan, quoted 2026-12-24)
 About 1,334 credits: final clips 713, previews 106, retakes 357, stills 132, music 26. A $49 pack of 1,000 credits is needed before final video; packs expire after 90 days.
