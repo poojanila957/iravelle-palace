@@ -18,7 +18,9 @@ for f in out.rglob('*.css'):
     f.write_text(f.read_text().replace('url(/_astro/', 'url(./'))
 for f in out.rglob('Explorer*.js'):
     s = f.read_text(); assert '`/stills/${' in s and 'href:`/`' in s
-    f.write_text(s.replace('`/stills/${', '`../stills/${').replace('href:`/`', 'href:`../index.html`'))
+    assert '/world/' in s
+    f.write_text(s.replace('`/stills/${', '`../stills/${').replace('href:`/`', 'href:`../index.html`')
+                 .replace('`/world/', '`../world/').replace("'/world/", "'../world/").replace('"/world/', '"../world/'))
 text = ''.join(f.read_text(errors='ignore') for f in out.rglob('*') if f.suffix in ('.html','.css','.js'))
 for f in (out/'_astro').iterdir():
     if f.name not in text: f.unlink()

@@ -4,3 +4,4 @@ dist/
 .env
 *.mp4.master
 dist-preview/
+build/

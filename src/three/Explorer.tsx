@@ -5,18 +5,19 @@ import * as THREE from 'three';
 import { Kit, makeMats, type Solid } from './kit';
 import { zones, shells } from './zones';
 import { places, byId, origin, type Place } from './places';
+import { loadBaked } from './baked';
 
 type Built = { group:THREE.Group; solids:Solid[] };
 const originOf=(p:Place):[number,number,number]=> p.id==='canopy' ? [origin(byId.hall)[0],11.4,origin(byId.hall)[2]] : origin(p);
 
 function useWorld(){
   return useMemo(()=>{ const mats=makeMats(); const cache:Record<string,Built>={}, shell:Record<string,THREE.Group>={};
-    const build=(id:string)=> cache[id] ??= (()=>{ const k=new Kit(mats); zones[id](k); const group=k.finish(); group.position.set(...originOf(byId[id])); return { group, solids:k.solids }; })();
-    const outer=(id:string)=> shell[id] ??= (()=>{ const k=new Kit(mats); shells[id](k); const g=k.finish(); g.position.set(...origin(byId[id])); return g; })();
+    const build=(id:string)=> cache[id] ??= (()=>{ const k=new Kit(mats); zones[id](k); const group=k.finish(); group.position.set(...originOf(byId[id])); loadBaked(id,group,mats); return { group, solids:k.solids }; })();
+    const outer=(id:string)=> shell[id] ??= (()=>{ const k=new Kit(mats); shells[id](k); const g=k.finish(); g.position.set(...origin(byId[id])); loadBaked('shell-'+id,g,mats); return g; })();
     const g=new Kit(mats); g.floor('earth',0,-10,520,520,-.45);
     for(const p of places) for(const to of p.links){ if(p.id>to||p.id==='canopy'||to==='canopy') continue; const a=origin(p), b=origin(byId[to]), len=Math.hypot(b[0]-a[0],b[2]-a[2]); g.box('floor',(a[0]+b[0])/2,-.46,(a[2]+b[2])/2,3,.06,len,Math.atan2(b[0]-a[0],b[2]-a[2])); }
     let s=3; const r=()=>(s=(s*16807)%2147483647)/2147483647;
-    for(let i=0;i<260;i++){ const x=(r()-.5)*460, z=(r()-.5)*460-10; if(places.every(p=>{const o=origin(p); return Math.abs(x-o[0])>p.w/2+10||Math.abs(z-o[2])>p.d/2+10;})) g.tree(x,z,1.2+r()); }
+    for(let i=0;i<260;i++){ const x=(r()-.5)*460, z=(r()-.5)*460-10; if(places.every(p=>{const o=origin(p); return Math.abs(x-o[0])>p.w/2+10||Math.abs(z-o[2])>p.d/2+10;})) g.tree(x,z,1.2+r(),false,true); }
     return { build, outer, ground:g.finish() }; },[]);
 }
 

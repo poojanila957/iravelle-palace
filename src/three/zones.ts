@@ -4,10 +4,10 @@ const PI=Math.PI;
 function room(k:Kit,w:number,d:number,h:number,wall:'plaster'|'stone'|'dark'='plaster',north=3){
   k.floor('marble',0,0,w+1,d+1);
   k.wall(wall,-w/2-.25,0,.5,d+1,h); k.wall(wall,w/2+.25,0,.5,d+1,h); k.wall(wall,0,d/2+.25,w,.5,h);
-  if(north){ k.arches(wall,0,-d/2,w,h,north,0,.45,.6,.82); k.wall('stone',0,-d/2+.1,w,.15,.02); k.solid(0,-d/2,w,.5);
-    k.floor('floor',0,-d/2-3,w,6); k.box('hedge',0,0,-d/2-5.5,w,1.1,.8); for(let x=-w/2+1.5;x<w/2;x+=3.2) k.tree(x,-d/2-7,.8); }
+  if(north){ k.arches(wall,0,-d/2,w,h,north,0,.45,.6,.82); k.solid(0,-d/2,w,.5);
+    k.floor('floor',0,-d/2-3.5,w,6); k.box('hedge',0,0,-d/2-5.5,w,1.1,.8); for(let x=-w/2+1.5;x<w/2;x+=3.2) k.tree(x,-d/2-7,.8); }
   else k.wall(wall,0,-d/2-.25,w,.5,h);
-  k.box('teak',0,h,0,w+1,.3,d+1); for(let z=-d/2+1.5;z<d/2;z+=2.4) k.box('dark',0,h-.22,z,w,.22,.22);
+  k.box('teak',0,h-.012,0,w+1,.3,d+1); for(let z=-d/2+1.5;z<d/2;z+=2.4) k.box('dark',0,h-.22,z,w,.22,.22);
 }
 const facade=(k:Kit,w:number,d:number,h:number,n:number)=>{ // exterior of an interior space, seen from outside
   k.box('stone',0,0,0,w,h,d); k.box('shade',0,h,0,w+.8,.4,d+.8);

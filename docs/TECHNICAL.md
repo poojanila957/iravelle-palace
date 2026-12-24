@@ -38,3 +38,19 @@ Not yet checked: real Android or iPhone devices, Safari, Firefox, touch gestures
 
 ## Deployment
 Not deployed. See `DEPLOYMENT.md`.
+
+## Baked 3D models
+
+The walkthrough first builds each place in code, then swaps in a baked model from `public/world/` (compressed glTF plus a light-map JPEG). If a file fails to load, the code-built version stays.
+
+Re-bake after changing anything in `src/three/kit.ts` or `zones.ts`:
+
+```
+pip install bpy opencv-python-headless
+npx esbuild scripts/bake/export.ts --bundle --platform=node --format=esm --outfile=build/export.mjs
+node build/export.mjs
+python3 scripts/bake/bake.py            # all places; about 2 to 3 minutes each on 2 CPU cores
+for f in build/*.glb; do npx gltf-transform meshopt "$f" "public/world/$(basename "$f")"; done
+```
+
+Light is baked for surfaces only. Trees, water, lamps and brass are lit live in the browser.
