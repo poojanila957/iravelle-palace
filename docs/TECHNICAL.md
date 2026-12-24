@@ -26,6 +26,8 @@ The website images are screenshots of the model. After changing the model, rebui
 
 Needs Python with Playwright and Pillow. It writes `src/assets/stills/` and `public/stills/`.
 
+Photoreal views in `src/assets/photos/` take priority over the render of the same name. Re-rendering does not touch them.
+
 ## Demo safeguards
 The enquiry form sends and stores nothing. WhatsApp is a message preview with no number. `noindex` and `robots.txt` block indexing. Form actions raise an `iravelle:analytics` browser event; nothing listens to it.
 

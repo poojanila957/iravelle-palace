@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro'; import Hero from '../components/Hero.astro'; import Feature from '../components/Feature.astro';
 import { places } from '../three/places';
 ---
-<Base title="The Palace"><Hero short id="neem" eyebrow="The Palace" title="One estate, one line of water" />
+<Base title="The Palace"><Hero short id="aerial" eyebrow="The Palace" title="One estate, one line of water" />
 <Feature id="sal" eyebrow="Story" title="Arrival at the Sal Gate"><p>Iravelle Palace is an invented house, designed around water. The first pool mirrors the gate, so a guest sees the palace twice before entering it.</p></Feature>
 <Feature id="hall" flip eyebrow="Architecture" title="Stone, lime and shade"><p>Cusped arches, small domed pavilions, ivory lime plaster and warm sandstone. Deep arcades keep the rooms cool; canopies soften the tallest spaces.</p></Feature>
 <section class="band"><div class="wrap"><p class="eyebrow">Estate map</p><h2 class="mb-8">Sixteen places</h2><ol class="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">{places.map(p=><li class="border-t border-brass py-4"><a href={`/explore/?place=${p.id}`}><span class="text-gold">{p.n}. </span><strong>{p.name}</strong><br><span class="text-sm">{p.facility}</span></a></li>)}</ol></div></section></Base>
