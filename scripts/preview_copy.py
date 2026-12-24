@@ -25,4 +25,7 @@ for f in (out/'_astro').iterdir():
 (out/'robots.txt').unlink(missing_ok=True)
 i = out/"index.html"; i.write_text(i.read_text().replace("</title>", "</title><meta name=\"claude:search\" content=\"Iravelle Palace fictional heritage palace resort demo website, Nila Studio\">", 1))
 left = [str(f) for f in out.rglob('*.html') if re.search(r'(href|src)="/(?!/)', f.read_text())]
+(out/'_astro').rename(out/'assets')  # the preview host reserves names starting with _
+for f in out.rglob('*'):
+    if f.suffix in ('.html','.css','.js'): f.write_text(f.read_text().replace('_astro/', 'assets/'))
 print('pages', len(list(out.rglob('*.html'))), 'with absolute paths left', left)
