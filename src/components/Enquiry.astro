@@ -1,0 +1,28 @@
+---
+import { rooms } from '../content/site';
+---
+<form id="enquiry" class="grid gap-4 sm:grid-cols-2" novalidate>
+  <label class="field">Check-in<input type="date" name="in" required></label>
+  <label class="field">Check-out<input type="date" name="out" required></label>
+  <label class="field">Guests<input type="number" name="guests" min="1" max="12" value="2" required></label>
+  <label class="field">Room<select name="room">{rooms.map(r=><option>{r.name}</option>)}</select></label>
+  <label class="field">Name<input name="name" autocomplete="off" required></label>
+  <label class="field">Email<input type="email" name="email" autocomplete="off" required></label>
+  <label class="field">Phone<input type="tel" name="phone" autocomplete="off"></label>
+  <label class="field sm:col-span-2">Message<textarea name="message" rows="3"></textarea></label>
+  <p class="sm:col-span-2 text-sm">This is a demonstration. Nothing you type is sent or stored.</p>
+  <div class="sm:col-span-2 flex flex-wrap gap-3"><button class="btn" type="submit">Send demo enquiry</button><button class="btn ghost" type="button" data-wa>Preview WhatsApp message</button></div>
+  <output class="sm:col-span-2 block whitespace-pre-line bg-card text-forest p-5 empty:hidden" role="status" aria-live="polite"></output>
+</form>
+<script>
+  const f = document.querySelector<HTMLFormElement>('#enquiry')!, out = f.querySelector('output')!;
+  const v = (n:string) => (f.elements.namedItem(n) as HTMLInputElement).value;
+  const day = (n:string) => f.elements.namedItem(n) as HTMLInputElement;
+  const t = new Date(); day('in').min = day('out').min = new Date(t.getTime()-t.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  const room = new URLSearchParams(location.search).get('room'); if (room) (f.elements.namedItem('room') as HTMLSelectElement).value = room;
+  f.addEventListener('input', () => day('out').setCustomValidity(v('out') && v('in') && v('out') <= v('in') ? 'Check-out must be after check-in.' : ''));
+  f.addEventListener('submit', e => { e.preventDefault(); if (!f.reportValidity()) return;
+    out.textContent = `Demonstration only. Nothing was sent and no room is held.\n${v('room')}, ${v('guests')} guest(s), ${v('in')} to ${v('out')}.`;
+    dispatchEvent(new CustomEvent('iravelle:analytics', { detail:{ event:'demo_enquiry' } })); });
+  f.querySelector('[data-wa]')!.addEventListener('click', () => { out.textContent = `Message preview (no chat opens, nothing is sent):\n\n"Hello Iravelle Palace, I would like to enquire about the ${v('room')} for ${v('guests')} guest(s)${v('in')?` from ${v('in')} to ${v('out')||'…'}`:''}."`; });
+</script>

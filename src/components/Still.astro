@@ -1,0 +1,7 @@
+---
+import { Image } from 'astro:assets';
+const all = import.meta.glob<{default:ImageMetadata}>('../assets/stills/*.jpg', { eager:true });
+const { id, alt, eager=false, class:cls } = Astro.props;
+const img = all[`../assets/stills/${id}.jpg`];
+---
+{img && <Image src={img.default} alt={alt} widths={[480,800,1200,1600]} sizes="(min-width:800px) 60vw, 100vw" format="webp" loading={eager?'eager':'lazy'} class={cls} />}

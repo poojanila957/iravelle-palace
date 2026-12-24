@@ -1,0 +1,5 @@
+---
+import Still from './Still.astro';
+const { id, eyebrow, title, flip=false, wide=false } = Astro.props;
+---
+<section id={id} class:list={['wrap split',{flip,wide}]}><figure><Still id={id} alt={`3D render of ${title}`} /></figure><div><p class="eyebrow">{eyebrow}</p><h2 class="mb-4">{title}</h2><slot /><p class="mt-6"><a class="link" href={`/explore/?place=${id}`}>Explore in 3D</a></p></div></section>

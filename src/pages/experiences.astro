@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro'; import Hero from '../components/Hero.astro'; import Feature from '../components/Feature.astro';
+import { experiences } from '../content/site';
+---
+<Base title="Experiences"><Hero short id="ektara" eyebrow="Experiences" title="Unhurried hours" />
+{experiences.map((v,i)=><Feature id={v.place} wide flip={i%2===1} eyebrow={v.line} title={v.name}><p>{v.text}</p></Feature>)}</Base>

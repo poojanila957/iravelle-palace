@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro'; import Hero from '../components/Hero.astro'; import Still from '../components/Still.astro';
+import { places } from '../three/places';
+---
+<Base title="Gallery"><Hero short id="charbagh" eyebrow="Gallery" title="The palace, place by place" />
+<section class="wrap py-16"><p class="mb-6">These are renders from the 3D model of a fictional property.</p><ul class="columns-1 sm:columns-2 lg:columns-3 gap-4">{places.map(p=><li class="mb-4 break-inside-avoid"><a href={`/explore/?place=${p.id}`}><Still id={p.id} alt={`3D render: ${p.name}`} class="w-full"/><span class="text-sm">{p.name} · {p.facility}</span></a></li>)}</ul></section></Base>

@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro'; import Hero from '../../components/Hero.astro'; import Feature from '../../components/Feature.astro';
+import { rooms } from '../../content/site';
+---
+<Base title="Accommodation"><Hero short id="champa" eyebrow="Stay" title="Rooms of the palace" />
+{rooms.map((r,i)=><Feature id={r.place} wide flip={i%2===1} eyebrow={`${r.size} m² · fictional`} title={r.name}><p>{r.line}</p><p class="mt-5"><a class="btn" href={`/accommodation/${r.slug}/`}>View room</a></p></Feature>)}</Base>
